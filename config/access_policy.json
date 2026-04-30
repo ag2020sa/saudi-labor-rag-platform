@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "default_action": "deny",
+  "tenants": {
+    "demo": {
+      "projects": {
+        "demo": {
+          "source_scopes": ["saudi_labor_law"]
+        }
+      }
+    },
+    "demo-tenant": {
+      "projects": {
+        "saudi-labor-demo": {
+          "source_scopes": ["saudi_labor_law"]
+        }
+      }
+    },
+    "body-tenant": {
+      "projects": {
+        "body-project": {
+          "source_scopes": ["saudi_labor_law"]
+        }
+      }
+    },
+    "header-tenant": {
+      "projects": {
+        "header-project": {
+          "source_scopes": ["saudi_labor_law"],
+          "allowed_roles": ["hr_officer", "compliance_officer", "reviewer", "legal_reviewer"]
+        }
+      }
+    },
+    "claims-tenant": {
+      "projects": {
+        "claims-project": {
+          "source_scopes": ["saudi_labor_law"],
+          "allowed_roles": ["legal_reviewer"]
+        }
+      }
+    },
+    "verified-tenant": {
+      "projects": {
+        "verified-project": {
+          "source_scopes": ["saudi_labor_law"],
+          "allowed_roles": ["legal_reviewer"]
+        }
+      }
+    }
+  }
+}

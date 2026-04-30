@@ -1,0 +1,65 @@
+{
+  "defaults": {
+    "code_provider": "mock",
+    "demo_provider": "mock",
+    "local_llm_provider": "ollama"
+  },
+  "providers": [
+    {
+      "name": "mock",
+      "status": "implemented_now",
+      "configuration": "RAG_DEMO_PROVIDER=mock",
+      "purpose": "Deterministic local provider used by default for repeatable demos and tests.",
+      "notes": "Matches the current backend default loaded by settings."
+    },
+    {
+      "name": "ollama",
+      "status": "implemented_now",
+      "configuration": "RAG_DEMO_PROVIDER=ollama, OLLAMA_MODEL=qwen2.5:7b-instruct",
+      "purpose": "Optional local LLM generation path.",
+      "notes": "Implemented in backend/app/services/llm_gateway.py with graceful fallback."
+    },
+    {
+      "name": "openai",
+      "status": "recommended_next",
+      "configuration": "LLM_PROVIDER=openai",
+      "purpose": "Managed LLM provider path for production-grade generation.",
+      "notes": "Documented as next integration; not implemented in current runtime."
+    },
+    {
+      "name": "groq",
+      "status": "recommended_next",
+      "configuration": "LLM_PROVIDER=groq",
+      "purpose": "Low-latency hosted inference option.",
+      "notes": "Documented as next integration; not implemented in current runtime."
+    },
+    {
+      "name": "gemini",
+      "status": "recommended_next",
+      "configuration": "LLM_PROVIDER=gemini",
+      "purpose": "Alternative managed LLM provider option.",
+      "notes": "Documented as next integration; not implemented in current runtime."
+    },
+    {
+      "name": "azure-openai",
+      "status": "future_enterprise_extension",
+      "configuration": "LLM_PROVIDER=azure-openai",
+      "purpose": "Enterprise Azure deployment path.",
+      "notes": "Future only."
+    },
+    {
+      "name": "bedrock",
+      "status": "future_enterprise_extension",
+      "configuration": "LLM_PROVIDER=bedrock",
+      "purpose": "AWS managed model deployment path.",
+      "notes": "Future only."
+    },
+    {
+      "name": "vertex-ai",
+      "status": "future_enterprise_extension",
+      "configuration": "LLM_PROVIDER=vertex-ai",
+      "purpose": "Google Cloud managed model deployment path.",
+      "notes": "Future only."
+    }
+  ]
+}

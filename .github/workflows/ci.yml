@@ -1,0 +1,54 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e '.[dev]'
+      - name: Validate JSON config
+        run: |
+          python -m json.tool config/provider_matrix.json >/dev/null
+          python -m json.tool config/tool_catalog.json >/dev/null
+      - name: Run focused backend checks
+        env:
+          LLM_PROVIDER: mock
+          EMBEDDING_PROVIDER: hash
+          EMBEDDING_MODEL: hash-384
+        run: |
+          pytest tests/test_guardrails.py tests/test_optional_integrations.py tests/test_observability.py -q
+          python - <<'PY'
+          from app.main import app
+          routes = sorted(route.path for route in app.routes)
+          required = ["/health", "/api/rag/query", "/api/sources/saudi-labor/status"]
+          missing = [route for route in required if route not in routes]
+          if missing:
+              raise SystemExit(f"Missing routes: {missing}")
+          print("BACKEND_IMPORT_OK")
+          PY
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Build Flutter Web
+        working-directory: frontend_flutter
+        run: |
+          flutter pub get
+          flutter test
+          flutter build web

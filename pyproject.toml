@@ -1,0 +1,31 @@
+[project]
+name = "saudi-labor-rag-platform"
+version = "0.1.0"
+description = "Arabic-first RAG platform for Saudi labor-law and HR compliance workflows."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "beautifulsoup4>=4.12,<5.0",
+  "celery[redis]>=5.5,<6.0",
+  "fastapi>=0.116,<1.0",
+  "httpx>=0.28,<1.0",
+  "PyJWT>=2.10,<3.0",
+  "qdrant-client>=1.15,<2.0",
+  "uvicorn>=0.35,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4,<9.0",
+]
+
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["backend*", "app*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

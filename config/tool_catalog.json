@@ -1,0 +1,79 @@
+{
+  "tools": [
+    {
+      "name": "rag_search_documents",
+      "status": "implemented_now",
+      "endpoint": "POST /api/rag/query",
+      "module": "backend/app/services/keyword_retriever.py",
+      "purpose": "Retrieve Saudi labor-law source chunks for in-domain questions."
+    },
+    {
+      "name": "rag_answer_with_citations",
+      "status": "implemented_now",
+      "endpoint": "POST /api/rag/query",
+      "module": "backend/app/services/pipeline.py",
+      "purpose": "Produce concise Arabic answers with citations, provenance, confidence, and trace metadata."
+    },
+    {
+      "name": "rag_evaluate_demo",
+      "status": "implemented_now",
+      "script": "scripts/eval_rag_demo.py",
+      "purpose": "Run a local demo evaluation gate for representative RAG behavior."
+    },
+    {
+      "name": "source_status_saudi_labor",
+      "status": "implemented_now",
+      "endpoint": "GET /api/sources/saudi-labor/status",
+      "purpose": "Expose source-pack readiness, document count, chunk count, and index status."
+    },
+    {
+      "name": "audit_list_events",
+      "status": "implemented_now",
+      "endpoint": "GET /api/admin/audit/events",
+      "module": "backend/app/storage/audit_db.py",
+      "purpose": "List logged RAG, denied, blocked, and policy events for compliance review."
+    },
+    {
+      "name": "governance_check_query",
+      "status": "implemented_now",
+      "module": "backend/app/services/query_admission.py",
+      "purpose": "Route greetings, out-of-scope, ambiguous, and valid labor-law questions before retrieval."
+    },
+    {
+      "name": "security_redact_pii",
+      "status": "implemented_now",
+      "module": "backend/app/security/pii_redaction.py",
+      "purpose": "Redact common email, phone, and ID-like patterns before audit storage."
+    },
+    {
+      "name": "langchain_adapter",
+      "status": "adapter_stub",
+      "doc": "docs/integrations/LANGCHAIN_ADAPTER.md",
+      "purpose": "Document an optional LangChain composition path without making it a runtime dependency."
+    },
+    {
+      "name": "langgraph_workflow",
+      "status": "recommended_next",
+      "doc": "docs/integrations/LANGGRAPH_WORKFLOW.md",
+      "purpose": "Outline future multi-step review and escalation workflow orchestration."
+    },
+    {
+      "name": "llamaindex_adapter",
+      "status": "adapter_stub",
+      "doc": "docs/integrations/LLAMAINDEX_ADAPTER.md",
+      "purpose": "Document a possible LlamaIndex indexing/query adapter boundary."
+    },
+    {
+      "name": "ragas_evaluation",
+      "status": "recommended_next",
+      "doc": "docs/portfolio/RAG_DEMO_EVALUATION.md",
+      "purpose": "Recommended next step for retrieval and answer quality scoring."
+    },
+    {
+      "name": "opentelemetry_tracing",
+      "status": "recommended_next",
+      "doc": "docs/OBSERVABILITY.md",
+      "purpose": "Recommended tracing and metrics path for production observability."
+    }
+  ]
+}
